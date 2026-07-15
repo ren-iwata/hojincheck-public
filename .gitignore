@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Cloudflare CLI認証（APIトークン方式・T-206）。トークンはコミット禁止（雛形=.cloudflare.env.example）
+.cloudflare.env
+dist/
+*.log
+.DS_Store
+# 住所マスター原本・R2アップロード用生成物（大容量。再生成: npm run sync:address。src/data/は同梱対象で対象外）
+/data/
+# 公式MCPレジストリ HTTPドメイン認証の鍵（T-304）。秘密鍵=key.pem/private-key.hex はコミット禁止（公開鍵はWorkerソースに定数として掲載）
+/.mcp-registry/
+# Stripe APIキー（テスト/本番・T-402）。値はコミット禁止（雛形=.stripe.env.example）
+.stripe.env
+# CEO検収用APIキー平文（T-405）。CLI発行時にのみ生成・チャット非出力・コミット禁止
+.ceo-acceptance-key.txt

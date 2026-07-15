@@ -1,0 +1,20 @@
+{
+  "windowMs": 600000,
+  "hardenDurationMs": 1800000,
+  "closeDurationMs": 86400000,
+  "thresholds": {
+    "signup_attempt": { "harden": 30, "close": 90 },
+    "signup_issued": { "harden": 8, "close": 15 },
+    "auth_error": { "harden": 120, "close": null },
+    "rate_limited": { "harden": 150, "close": null },
+    "calls": { "harden": 1200, "close": null },
+    "server_error": { "harden": 60, "close": null }
+  },
+  "hardenDivisor": 2,
+  "signupHardened": {
+    "burstPerMin": 2,
+    "ipCooldownSec": 300,
+    "ipDailyCap": 2,
+    "emailLifetimeCap": 1
+  }
+}

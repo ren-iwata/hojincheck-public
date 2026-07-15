@@ -1,0 +1,11 @@
+# ローカル開発用シークレット（Worker実行時バインディング）— 雛形。
+# 実ファイルは `.dev.vars`（.gitignore済み・コミット禁止）。`wrangler dev` が自動で読み込む。
+# 本番は `npm run cf -- secret put <NAME> --env production`（Workers Secrets）で投入する（.dev.varsは使わない）。
+#
+# 注意: ここは「Worker実行時の秘匿値」。Cloudflare CLI認証（CLOUDFLARE_API_TOKEN等）は別ファイル
+#       .cloudflare.env（.cloudflare.env.example 参照）。両者は同居可・役割が異なる。
+#
+# 政府API 3源のトークン（受領後に投入。未設定時は dev=モック応答／prod=503。D-025）:
+GBIZINFO_API_TOKEN=
+HOJIN_BANGOU_APP_ID=
+INVOICE_KOHYO_APP_ID=

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.hojincheck/hojincheck",
+  "title": "HojinCheck — Japanese corporate verification API (hojin = 法人/corporate entity)",
+  "description": "Verify Japanese companies, invoice-issuer registrations and addresses against government open data.",
+  "version": "0.1.0",
+  "websiteUrl": "https://hojincheck.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hojincheck.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "API key as a Bearer token, e.g. 'Bearer hjc_live_...'. Get a free key at https://hojincheck.com/signup (100 requests/day). X-Api-Key is also accepted.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

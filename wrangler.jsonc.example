@@ -1,0 +1,66 @@
+{
+  // 公開用テンプレート（実IDファイル wrangler.jsonc は公開対象外＝リポジトリ公開時に除外）。
+  // 使い方: 本ファイルを wrangler.jsonc へコピーし、<...> のプレースホルダを自分のアカウントの実値へ置換する。
+  //   - kv_namespaces[].id       : `wrangler kv namespace create CACHE` の出力ID
+  //   - d1_databases[].database_id: `wrangler d1 create <name>` の出力ID
+  //   - routes[].pattern         : 独自ドメインを使う場合のみ（未使用なら routes/workers_dev を調整）
+  //   - SIGNUP_CONTACT_EMAIL     : 公開ページ/docs/llms.txt に表示する問い合わせ窓口メール
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 既定=development（不正値・未設定はdevに倒す安全側既定）
+  "name": "hojincheck-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // SIGNUP_ENABLED: 自己申込ゲート。dev/テストは検証のため明示ON。
+  "vars": { "ENVIRONMENT": "development", "SIGNUP_ENABLED": "true" },
+  "kv_namespaces": [
+    // ローカル開発・テスト用のプレースホルダID
+    { "binding": "CACHE", "id": "local-cache-placeholder" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hojincheck-dev",
+      "database_id": "local-db-placeholder",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimiterDO" }]
+  },
+  "r2_buckets": [
+    // マスターデータ（住所・郵便番号等）。dev/テストはローカルシミュレーション
+    { "binding": "MASTERS", "bucket_name": "hojincheck-masters-dev" }
+  ],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiterDO"] }],
+  "env": {
+    "production": {
+      "name": "hojincheck",
+      // vars は環境に継承されないため本番分を明示。
+      "vars": {
+        "ENVIRONMENT": "production",
+        "SIGNUP_ENABLED": "false",
+        "SIGNUP_CONTACT_EMAIL": "<YOUR_CONTACT_EMAIL>"
+      },
+      // 本番リソースID（自分のアカウントの実値へ置換）
+      "kv_namespaces": [{ "binding": "CACHE", "id": "<YOUR_KV_NAMESPACE_ID>" }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "hojincheck",
+          "database_id": "<YOUR_D1_DATABASE_ID>",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [{ "name": "RATE_LIMITER", "class_name": "RateLimiterDO" }]
+      },
+      "r2_buckets": [{ "binding": "MASTERS", "bucket_name": "hojincheck-masters" }],
+      // 独自ドメインを使う場合のみ（未使用なら削除し workers_dev のみで運用可）
+      "workers_dev": true,
+      "routes": [{ "pattern": "<YOUR_DOMAIN>", "custom_domain": true }],
+      // 週次アクティブキー集計＋月次メンテナンス
+      "triggers": { "crons": ["0 1 * * 1", "0 2 1 * *"] }
+    }
+  }
+}
